@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李氏控股集团 | 官方网站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        /* 高级主题色 */
+        :root {
+            --primary: #0F2B46;
+            --gold: #D4AF37;
+            --light: #F8F9FA;
+            --dark: #121212;
+            --gray: #666666;
+        }
+
+        body {
+            background-color: #fff;
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* 固定导航栏 - 高级透明渐变 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(to bottom, rgba(15,43,70,0.95), rgba(15,43,70,0.9));
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 18px 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        /* 全屏Hero横幅 - 高端大气 */
+        .hero {
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(15,43,70,0.85), rgba(15,43,70,0.85)), 
+                        url('https://images.unsplash.com/photo-1518133883540-94666b2edf1f?q=80&w=1920&auto=format');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* 通用容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 30px;
+        }
+
+        /* 章节标题 */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .section-title .line {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        /* 集团简介 */
+        .about {
+            background-color: var(--light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-text p {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* 组织架构 - 高级可视化 */
+        .structure {
+            background: #fff;
+        }
+
+        .org-box {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .org-item {
+            padding: 20px 30px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .level1 {
+            background: var(--primary);
+            color: white;
+            font-size: 20px;
+        }
+
+        .level2 {
+            background: #f0f4f8;
+            color: var(--primary);
+            font-size: 17px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .level3 {
+            background: #f8f9fa;
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        /* 核心团队 - 高端卡片 */
+        .team {
+            background: var(--light);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: 0.4s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .team-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .card-info p {
+            color: var(--gold);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        /* 底部 */
+        .footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 40px;
+            }
+            .nav-menu {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero {
+                height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo">李氏<span>控股集团</span></div>
+        <ul class="nav-menu">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">集团简介</a></li>
+            <li><a href="#structure">组织架构</a></li>
+            <li><a href="#team">核心团队</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- 全屏横幅 -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>引领产业生态 <br><span>铸就百年品牌</span></h1>
+        <p>李氏控股集团 | 多元化实业投资 · 国际化产业布局 · 高品质价值创造</p>
+    </div>
+</section>
+
+<!-- 集团简介 -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>集团简介</h2>
+            <div class="line"></div>
+        </div>
+        <div class="about-content">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?q=80&w=800&auto=format" alt="李氏控股集团">
+            </div>
+            <div class="about-text">
+                <p>李氏控股集团是一家国际化、多元化的大型综合性企业集团，以实业投资为核心，布局地产开发、国际贸易、数字科技、资产管理、文化产业等多元领域。</p>
+                <p>集团秉承“诚信立业、稳健经营、开拓创新、合作共赢”的核心价值观，汇聚全球精英资源，构建现代化企业管理体系，致力于成为国内领先、国际知名的一流产业控股集团。</p>
+                <p>历经多年稳健发展，集团已形成完善的产业生态与运营体系，以专业、高效、创新的发展模式，持续为社会、客户与股东创造长期价值。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 组织架构 -->
+<section class="structure" id="structure">
+    <div class="container">
+        <div class="section-title">
+            <h2>组织架构</h2>
+            <div class="line"></div>
+        </div>
+        <div class="org-box">
+            <div class="org-item level1">董事局主席 / 董事长：李崇安</div>
+            <div class="org-item level2">副董事长：李泽明</div>
+            <div class="org-item level2">集团总裁：林启山</div>
+            <div class="org-item level2">执行董事：王景恒</div>
+            <div class="org-item level2">副总裁：陈瑞峰、赵雅琴</div>
+            <div class="org-item level2">财务总监（CFO）：黄书文</div>
+            <div class="org-item level2">运营总监（COO）：马建辉</div>
+            <div class="org-item level3">各事业部总经理：张卫国、刘思远、周佳琪</div>
+            <div class="org-item level3">子公司总经理 / 部门总监：中层管理团队</div>
+        </div>
+    </div>
+</section>
+
+<!-- 核心团队 -->
+<section class="team" id="team">
+    <div class="container">
+        <div class="section-title">
+            <h2>核心管理团队</h2>
+            <div class="line"></div>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format" alt="李崇安">
+                <div class="card-info">
+                    <h3>李崇安</h3>
+                    <p>董事局主席 / 董事长</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?q=80&w=400&auto=format" alt="李泽明">
+                <div class="card-info">
+                    <h3>李泽明</h3>
+                    <p>副董事长</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400&auto=format" alt="林启山">
+                <div class="card-info">
+                    <h3>林启山</h3>
+                    <p>集团总裁</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format" alt="黄书文">
+                <div class="card-info">
+                    <h3>黄书文</h3>
+                    <p>财务总监（CFO）</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 底部 -->
+<div class="footer">
+    <p>李氏控股集团 © 2025 版权所有 | 诚信 · 创新 · 共赢</p>
+</div>
+
+</body>
+</html>
